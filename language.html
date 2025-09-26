@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Til haqida — Batafsil</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .detail-hero { padding: 6rem 0 2rem; background: linear-gradient(135deg, #2563eb, #1d4ed8); color:#fff; }
+        .detail-header { display:flex; align-items:center; gap:1rem; }
+        .detail-icon { width:56px; height:56px; border-radius:14px; background:#fff; color:#1e3a8a; display:flex; align-items:center; justify-content:center; font-size:1.6rem; }
+        .detail-meta { margin-top:.5rem; color:#e5e7eb; }
+        .detail-content { padding: 2rem 0 4rem; }
+        .detail-grid { display:grid; grid-template-columns: 2fr 1fr; gap:1.5rem; }
+        .panel { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:1.25rem; }
+        .panel h3 { margin-bottom:.5rem; color:#111827; }
+        .panel p { color:#374151; }
+        .panel ul { margin-left:1.25rem; color:#374151; }
+        .chip { display:inline-block; padding:.25rem .5rem; border-radius:999px; border:1px solid #e5e7eb; margin:.15rem; background:#f8fafc; }
+        .back-link { color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:.4rem; }
+        @media (max-width: 900px) { .detail-grid{ grid-template-columns:1fr; } }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(location.search);
+        const name = params.get('lang');
+        const catalog = (function(){
+            // Keep a minimal copy; this should be kept in sync with script.js getLanguageCatalog
+            return [
+                {name:'Python',year:1991,creators:['Guido van Rossum'],paradigms:['multi-paradigm','object-oriented','functional','procedural'],typing:'Dinamik, kuchli',domain:'Umumiy maqsad',website:'https://www.python.org',icon:'🐍',description:"Soddalik va o'qiluvchanlikka urg'u beruvchi yuqori darajali til."},
+                {name:'JavaScript',year:1995,creators:['Brendan Eich'],paradigms:['multi-paradigm','functional','object-oriented'],typing:'Dinamik, zaif',domain:'Veb (frontend/backend)',website:'https://developer.mozilla.org/en-US/docs/Web/JavaScript',icon:'🟨',description:'Vebning asosi. Brauzer va serverda ishlaydi.'},
+                {name:'Java',year:1995,creators:['James Gosling'],paradigms:['object-oriented'],typing:'Statik, kuchli',domain:'Korporativ, Android',website:'https://www.oracle.com/java/',icon:'☕',description:'Platformalararo kuchli til.'},
+                {name:'C',year:1972,creators:['Dennis Ritchie'],paradigms:['procedural'],typing:'Statik, kuchli',domain:'Tizim dasturlash',website:'https://en.cppreference.com/w/c',icon:'🔧',description:'Yadro va o‘rnatilgan tizimlar uchun asosiy tanlov.'},
+                {name:'C++',year:1985,creators:['Bjarne Stroustrup'],paradigms:['multi-paradigm','object-oriented','procedural'],typing:'Statik, kuchli',domain:"Tizim, o'yinlar",website:'https://isocpp.org',icon:'➕',description:'Unumdor va moslashuvchan.'},
+                {name:'C#',year:2000,creators:['Anders Hejlsberg'],paradigms:['multi-paradigm','object-oriented','functional'],typing:'Statik, kuchli',domain:'.NET',website:'https://learn.microsoft.com/dotnet/csharp/',icon:'#',description:'Zamonaviy .NET tili.'},
+                {name:'Go',year:2009,creators:['Robert Griesemer','Rob Pike','Ken Thompson'],paradigms:['procedural'],typing:'Statik, kuchli',domain:'Server',website:'https://go.dev',icon:'🐹',description:'Parallel ishlashga qulay.'},
+                {name:'Rust',year:2010,creators:['Graydon Hoare'],paradigms:['multi-paradigm'],typing:'Statik, kuchli',domain:'Tizim',website:'https://www.rust-lang.org',icon:'🦀',description:'Xotira xavfsiz, tez.'},
+                {name:'PHP',year:1995,creators:['Rasmus Lerdorf'],paradigms:['multi-paradigm'],typing:'Dinamik',domain:'Veb backend',website:'https://www.php.net',icon:'🐘',description:'Server tomonida mashhur.'},
+                {name:'Swift',year:2014,creators:['Chris Lattner'],paradigms:['multi-paradigm'],typing:'Statik, kuchli',domain:'iOS/macOS',website:'https://www.swift.org',icon:'🕊️',description:'Apple uchun zamonaviy til.'},
+                {name:'Kotlin',year:2011,creators:['JetBrains'],paradigms:['multi-paradigm','object-oriented','functional'],typing:'Statik, kuchli',domain:'Android, backend',website:'https://kotlinlang.org',icon:'🟪',description:'Java bilan mos va ifodali.'}
+            ];
+        })();
+        const lang = catalog.find(l => l.name.toLowerCase() === (name||'').toLowerCase());
+        if (!lang) {
+            document.getElementById('detailTitle').textContent = 'Til topilmadi';
+            document.getElementById('detailMeta').textContent = '';
+            return;
+        }
+        document.getElementById('detailIcon').textContent = lang.icon || '💡';
+        document.getElementById('detailTitle').textContent = lang.name;
+        document.getElementById('detailMeta').textContent = `${lang.year} • ${lang.creators.join(', ')}`;
+        document.getElementById('detailDesc').textContent = lang.description;
+        const paradigms = document.getElementById('detailParadigms');
+        lang.paradigms.forEach(p => { const s = document.createElement('span'); s.className='chip'; s.textContent=p; paradigms.appendChild(s); });
+        document.getElementById('detailTyping').textContent = lang.typing;
+        document.getElementById('detailDomain').textContent = lang.domain;
+        const link = document.getElementById('detailLink'); link.href = lang.website; link.textContent = lang.website;
+    });
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-code"></i>
+                <span>Kutubxona</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="site.html#home" class="nav-link">Bosh Sahifa</a></li>
+                <li><a href="site.html#languages" class="nav-link">Tilllar</a></li>
+                <li><a href="site.html#courses" class="nav-link">Kurslar</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="detail-hero">
+        <div class="container">
+            <a href="site.html#languages" class="back-link"><i class="fas fa-arrow-left"></i> Orqaga</a>
+            <div class="detail-header" style="margin-top: .75rem;">
+                <div class="detail-icon" id="detailIcon">💡</div>
+                <div>
+                    <h1 id="detailTitle" class="hero-title" style="font-size:2rem; margin:0;">Til</h1>
+                    <div id="detailMeta" class="detail-meta"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-content">
+        <div class="container detail-grid">
+            <section class="panel">
+                <h3>Tavsif</h3>
+                <p id="detailDesc">—</p>
+                <h3 style="margin-top:1rem;">Paradigmalar</h3>
+                <div id="detailParadigms"></div>
+            </section>
+            <aside class="panel">
+                <h3>Texnik ma'lumot</h3>
+                <ul>
+                    <li><strong>Typing:</strong> <span id="detailTyping">—</span></li>
+                    <li><strong>Domen:</strong> <span id="detailDomain">—</span></li>
+                    <li><strong>Sayt:</strong> <a id="detailLink" href="#" target="_blank" rel="noopener">—</a></li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+

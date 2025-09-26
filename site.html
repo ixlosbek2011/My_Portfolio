@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Portfolioyim</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Fixed nav ostida yashirinmasligi uchun */
+        section[id] { scroll-margin-top: 90px; }
+    </style>
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-code"></i>
+                <span>Portfolio</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Bosh sahifa</a></li>
+                <li><a href="#projects" class="nav-link">Loyihalar</a></li>
+                <li><a href="#contact" class="nav-link">Bog'lanish</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="nav-socials">
+                    <a id="headerTelegram" href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                    <a id="headerInstagram" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a id="headerGithub" href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+                <button id="themeToggle" class="btn btn-secondary" type="button">🌙</button>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Salom! Men — Ixlosbek Muxtorov</h1>
+                <p class="hero-description">Frontend Dasturchi. IT Parkda o'qiyman. Zamonaviy, tezkor va ishonchli veb‑yechimlar yarataman.</p>
+                <div class="hero-buttons">
+                    <a class="btn btn-primary" href="#projects">Loyihalarni ko'rish</a>
+                    <a class="btn btn-secondary" href="#contact">Bog'lanish</a>
+                </div>
+                <div id="heroSocials" class="social-pills" style="margin-top:1rem;"></div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <i class="fas fa-user"></i>
+                    <h3>Portfolio</h3>
+                    <p>Men haqimda va ishlarim</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="news-section">
+        <div class="container">
+            <h2 class="section-title">Yangiliklar</h2>
+            <div class="news-actions">
+                <input id="newsTitle" class="news-input" type="text" placeholder="Sarlavha" aria-label="Sarlavha">
+                <input id="newsText" class="news-input" type="text" placeholder="Qisqa matn" aria-label="Matn">
+                <button id="addNewsBtn" class="btn btn-primary" type="button">Qo'shish</button>
+            </div>
+            <div id="newsList" class="news-list" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Auth Section -->
+    <section id="auth" class="auth">
+        <div class="container">
+            <h2 class="section-title">Ro'yxatdan o'tish / Kirish</h2>
+            <div class="auth-grid">
+                <div class="panel">
+                    <h3>Ro'yxatdan o'tish</h3>
+                    <form id="registerForm">
+                        <div class="form-group"><input type="text" id="regName" placeholder="Ism Familiya" required></div>
+                        <div class="form-group"><input type="email" id="regEmail" placeholder="Email" required></div>
+                        <div class="form-group"><input type="password" id="regPassword" placeholder="Parol" required></div>
+                        <button type="submit" class="btn btn-primary">Ro'yxatdan o'tish</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h3>Kirish</h3>
+                    <form id="loginForm">
+                        <div class="form-group"><input type="email" id="loginEmail" placeholder="Email" required></div>
+                        <div class="form-group"><input type="password" id="loginPassword" placeholder="Parol" required></div>
+                        <button type="submit" class="btn btn-secondary">Kirish</button>
+                        <button id="logoutBtn" type="button" class="btn btn-primary" style="margin-left:.5rem; display:none;">Chiqish</button>
+                    </form>
+                </div>
+            </div>
+            <div id="authStatus" class="auth-status" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="profile">
+        <div class="container">
+            <h2 class="section-title">Profil</h2>
+            <div class="profile-card">
+                <div class="profile-left">
+                    <div class="avatar-wrap">
+                        <img id="avatarImage" class="avatar" alt="Avatar" src="" />
+                        <label class="avatar-upload">
+                            <input id="avatarInput" type="file" accept="image/*" style="display:none;">
+                            <span><i class="fas fa-camera"></i> Rasm yuklash</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="profile-right">
+                    <form id="profileForm">
+                        <div class="form-group"><input type="text" id="profName" placeholder="Ism Familiya" required></div>
+                        <div class="form-group"><input type="text" id="profRole" placeholder="Rol (masalan: Frontend Dasturchi)" required></div>
+                        <div class="form-group"><input type="text" id="profSchool" placeholder="O'qiyman: IT Park" required></div>
+                        <div class="form-group"><textarea id="profBio" placeholder="Qisqacha bio" rows="4"></textarea></div>
+                        <div class="form-group socials">
+                            <input type="url" id="profTelegram" placeholder="Telegram havola (https://t.me/username)">
+                            <input type="url" id="profInstagram" placeholder="Instagram havola (https://instagram.com/username)">
+                            <input type="url" id="profGithub" placeholder="GitHub havola (https://github.com/username)">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Saqlash</button>
+                    </form>
+                    <div class="profile-links" id="profileLinks" aria-live="polite"></div>
+                </div>
+            </div>
+            <div class="note" style="text-align:center; margin-top:1rem;">Ma'lumotlar brauzeringizda (localStorage) saqlanadi.</div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Men haqimda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Ixlosbek Muxtorov — Frontend Dasturchi</h3>
+                    <p>SPA/PWA, responsiv dizayn va toza arxitekturaga e'tibor beraman. IT Parkda o'qiyman. Tug'ilgan sana: 2011-01-05.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-gauge-high"></i>
+                            <div>
+                                <h4>Unumdorlik</h4>
+                                <p>Tez yuklanish va optimallashtirilgan aktivlar</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-check"></i>
+                            <div>
+                                <h4>Xavfsizlik</h4>
+                                <p>OWASP tamoyillari va best practice</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-mobile-screen"></i>
+                            <div>
+                                <h4>Moslashuvchanlik</h4>
+                                <p>Har qanday ekran uchun mos dizayn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-id-card"></i>
+                        <h3>Portfolio</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="languages-section">
+        <div class="container">
+            <h2 class="section-title">Ko'nikmalar</h2>
+            <div class="skills-badges">
+                <span class="chip">HTML5</span>
+                <span class="chip">CSS3 / SASS</span>
+                <span class="chip">JavaScript (ES6+)</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">React</span>
+                <span class="chip">Node.js</span>
+                <span class="chip">Express</span>
+                <span class="chip">REST API</span>
+                <span class="chip">Git/GitHub</span>
+                <span class="chip">Responsive UI</span>
+                <span class="chip">SEO Basics</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="projects_title">Loyihalar</h2>
+            <div id="projectsGrid" class="projects-grid"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Xizmatlar</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Portfolio va Landing</h3>
+                    <p>Shaxsiy brendingiz uchun zamonaviy, tez va chiroyli veb‑sahifa.</p>
+                    <a class="service-link" href="#contact">Buyurtma berish <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-server"></i></div>
+                    <h3>Backend API</h3>
+                    <p>REST API, autentifikatsiya va ma'lumotlar bazasi bilan integratsiya.</p>
+                    <a class="service-link" href="#contact">Bog'lanish <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <h3>UI/UX Optimallashtirish</h3>
+                    <p>Yuklanish tezligi, Lighthouse ko'rsatkichlari va UX yaxshilash.</p>
+                    <a class="service-link" href="#contact">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Bog'lanish</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Loyihani Boshlaymiz</h3>
+                    <p>G'oyalaringizni hayotga keltirishga tayyormisiz? Sizdan eshitishni va maqsadlaringizga erishishda qanday yordam bera olishimizni muhokama qilishni xohlaymiz.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Elektron Pochta</h4>
+                                <p>hello@website.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Telefon</h4>
+                                <p><a href="tel:331900614" style="color:inherit; text-decoration:none;">331900614</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Manzil</h4>
+                                <p>Xorazm viloyati, Pitnak shahri</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Sizning Ismingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Sizning Elektron Pochtangiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" name="subject" placeholder="Mavzu" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Sizning Xabaringiz" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Xabar Yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-code"></i>
+                        <span>Portfolio</span>
+                    </div>
+                    <p>Veb dasturlash, UI/UX va backend bo'yicha xizmatlar.</p>
+                    <div class="social-links">
+                        <a id="footerTelegram" href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a id="footerInstagram" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a id="footerLink" href="#" aria-label="Profil"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Tezkor Havolalar</h4>
+                    <ul>
+                        <li><a href="#home">Bosh sahifa</a></li>
+                        <li><a href="#about">Men haqimda</a></li>
+                        <li><a href="#skills">Ko'nikmalar</a></li>
+                        <li><a href="#contact">Bog'lanish</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Xizmatlar</h4>
+                    <ul>
+                        <li>Portfolio/landing</li>
+                        <li>Frontend (React)</li>
+                        <li>Backend (Node.js)</li>
+                        <li>Tezlik va SEO</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Aloqa Ma'lumotlari</h4>
+                    <p><i class="fas fa-envelope"></i> hello@example.com</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:331900614" style="color:inherit; text-decoration:none;">331900614</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Xorazm viloyati, Pitnak shahri</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ism Familiya. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- No modal needed for portfolio page -->
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
